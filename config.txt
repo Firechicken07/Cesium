@@ -1,0 +1,5 @@
+DefaultTimeFormat = simple
+ErrorLogTell = false
+DisplayTimeLogWithoutAsk = true
+TimeLogPrompt = false
+

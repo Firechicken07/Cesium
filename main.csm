@@ -1,0 +1,12 @@
+main() -> int{
+    let x := 1
+    print("Hello World %d, %d\n",x,5);
+    print("Hello World");
+    leave(1);
+}
+
+ 
+
+
+
+
