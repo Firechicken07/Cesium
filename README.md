@@ -9,8 +9,8 @@ Arithmetic operations `+,-,*,/`
 Print Statements  
 Variable Declaration  
 Leave Statements  
-Implied Variable Types 
-Zero Arguments Function
+Implied Variable Types  
+Zero Arguments Function  
 
 ## Current User Features:  
 Configuration Settings  
@@ -80,3 +80,5 @@ false/true > [User Input]
   
 Do --h, for help  
 \>compile test1.csm  
+## Other Notes  
+All `.csm` files require a main function declaration as an entry point
