@@ -125,7 +125,6 @@ public class Generate {
             return;
         }
 
-        //TODO
         if (stmt instanceof NodeStmtPrintf printfNode) {
             isCReserved = true;
             output.append("printf(");
@@ -210,7 +209,7 @@ public class Generate {
                     return;
                 }
             }
-            output.append("Value "+ident+" = ");
+            output.append("Value "+ident+" = value_"+assignNode.type.type+"(");
             generateExpression(assignNode.expr);
             output.append(";\n");
             return;
@@ -230,43 +229,12 @@ public class Generate {
         // -- if --------------------------------------------------------------
         //TODO
         if (stmt instanceof NodeStmtIf ifNode) {
-            String endLabel  = genLabel();
-            String elseLabel = genLabel();
-
-            if (ifNode.expr instanceof NodeTermIdent identNode) {
-                generateTerm(identNode);
-                pop("rax");
-                output.append("     test rax, rax\n");
-                output.append("     jz ").append(elseLabel).append("\n");
-                generateScope(ifNode.scope);
-                output.append(elseLabel).append(":\n");
-            } else if (ifNode.expr instanceof NodeConditExprAND andNode) {
-                generateExpression(andNode);
-                generateScope(ifNode.scope);
-                output.append("     jmp ").append(endLabel).append("\n");
-                output.append(elseLabel).append(":\n");
-            } else if (ifNode.expr instanceof NodeConditExprOR) {
-                generateExpression(ifNode.expr);
-                pop("rbx");
-                pop("rax");
-                output.append("     or rax, rbx\n");
-                output.append("     cmp rax, 0\n");
-                output.append("     jz ").append(elseLabel).append("\n");
-                generateScope(ifNode.scope);
-                output.append("     jmp ").append(endLabel).append("\n");
-                output.append(elseLabel).append(":\n");
-            } else {
-                generateExpression(ifNode.expr);
-                pop("rax");
-                output.append("     test rax, rax\n");
-                output.append("     jz ").append(elseLabel).append("\n");
-                generateScope(ifNode.scope);
-                output.append("     jmp ").append(endLabel).append("\n");
-                output.append(elseLabel).append(":\n");
-            }
-
+            output.append("if(");
+            generateExpression(ifNode.expr);
+            generateScope(ifNode.scope);
+            output.append("}");
             if (ifNode.ifPred != null) generateIfPred(ifNode.ifPred);
-            output.append(endLabel).append(":\n");
+
             return;
         }
 
